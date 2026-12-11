@@ -26,6 +26,7 @@ export default function App() {
         <Routes>
           {/* Public DocPool Website */}
           <Route path="/" element={<LandingPage />} />
+          <Route path="/docs" element={<DocsPage />} />
           <Route path="/signin" element={<AuthPage mode="signin" />} />
           <Route path="/signup" element={<AuthPage mode="register" />} />
           <Route path="/register" element={<AuthPage mode="register" />} />
@@ -45,7 +46,6 @@ export default function App() {
             <Route path="api-keys" element={<ApiKeysPage />} />
             <Route path="webhooks" element={<WebhooksPage />} />
             <Route path="settings" element={<SettingsPage />} />
-            <Route path="docs" element={<DocsPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

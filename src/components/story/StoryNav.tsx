@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
@@ -22,8 +22,11 @@ export function DocPoolMark({ size = 24 }: { size?: number }) {
 }
 
 export function StoryNav() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isDocs = location.pathname === '/docs';
 
   useEffect(() => {
     const onScroll = () => {
@@ -36,9 +39,21 @@ export function StoryNav() {
 
   const handleAnchorClick = (id: string) => {
     setMobileOpen(false);
+    if (location.pathname !== '/') {
+      navigate(`/#${id}`);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileOpen(false);
+    if (location.pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -52,18 +67,14 @@ export function StoryNav() {
     >
       <div className="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Google-inspired Single-Line Brand Lockup */}
-        <a
-          href="#top"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setMobileOpen(false);
-          }}
+        <Link
+          to="/"
+          onClick={handleBrandClick}
           className="inline-flex items-center gap-2.5 text-[20px] font-medium tracking-[-0.02em] text-[#202124] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] rounded-md"
         >
           <DocPoolMark size={22} />
           <span>DocPool</span>
-        </a>
+        </Link>
 
         {/* Zone 2: Clean Single-Line Navigation Links */}
         <nav
@@ -93,7 +104,10 @@ export function StoryNav() {
           </button>
           <Link
             to="/docs"
-            className="py-1 hover:text-[#202124] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:text-[#1A73E8]"
+            aria-current={isDocs ? 'page' : undefined}
+            className={`py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:text-[#1A73E8] ${
+              isDocs ? 'text-[#1A73E8]' : 'hover:text-[#202124]'
+            }`}
           >
             Docs
           </Link>
