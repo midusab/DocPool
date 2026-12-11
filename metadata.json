@@ -1,0 +1,6 @@
+{
+  "name": "FolioVault",
+  "description": "Multi-seller digital book, publication, and bulk media marketplace with partitioned ingestion and live API access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
