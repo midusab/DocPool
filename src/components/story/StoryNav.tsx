@@ -79,6 +79,13 @@ export function StoryNav() {
           </button>
           <button
             type="button"
+            onClick={() => handleAnchorClick('businesses')}
+            className="py-1 hover:text-[#202124] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[#1A73E8]"
+          >
+            Businesses
+          </button>
+          <button
+            type="button"
             onClick={() => handleAnchorClick('developers')}
             className="py-1 hover:text-[#202124] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[#1A73E8]"
           >
@@ -88,7 +95,7 @@ export function StoryNav() {
             to="/docs"
             className="py-1 hover:text-[#202124] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:text-[#1A73E8]"
           >
-            Documentation
+            Docs
           </Link>
           <button
             type="button"
@@ -97,12 +104,6 @@ export function StoryNav() {
           >
             Pricing
           </button>
-          <Link
-            to="/signin"
-            className="py-1 hover:text-[#202124] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:text-[#1A73E8]"
-          >
-            Sign in
-          </Link>
         </nav>
 
         {/* Zone 3: Material 3 Primary Action & Mobile Toggle */}
@@ -146,6 +147,13 @@ export function StoryNav() {
               </button>
               <button
                 type="button"
+                onClick={() => handleAnchorClick('businesses')}
+                className="text-left py-2.5 px-3 rounded-lg hover:bg-[#F1F3F4] transition-colors cursor-pointer"
+              >
+                Businesses
+              </button>
+              <button
+                type="button"
                 onClick={() => handleAnchorClick('developers')}
                 className="text-left py-2.5 px-3 rounded-lg hover:bg-[#F1F3F4] transition-colors cursor-pointer"
               >
@@ -156,7 +164,7 @@ export function StoryNav() {
                 onClick={() => setMobileOpen(false)}
                 className="py-2.5 px-3 rounded-lg hover:bg-[#F1F3F4] transition-colors"
               >
-                Documentation
+                Docs
               </Link>
               <button
                 type="button"

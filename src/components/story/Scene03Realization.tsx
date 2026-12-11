@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, FileSpreadsheet, FileText, Film } from 'lucide-react';
+import { ArrowDown, FileCheck2, FileSpreadsheet, FileText } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { DocPoolMark } from './StoryNav';
 
@@ -15,41 +15,41 @@ interface RealizationSample {
 const REALIZATION_SAMPLES: RealizationSample[] = [
   {
     id: 'docx',
-    filename: 'annual-report.docx',
+    filename: 'master-agreement.docx',
     assetId: 'asset_8f29c10',
     accent: '#4285F4',
     icon: FileText,
     representations: [
-      { format: 'PDF', summary: 'Ready for download, printing, and document viewers.', accent: '#EA4335' },
-      { format: 'HTML', summary: 'Ready to embed directly inside web pages and portals.', accent: '#1A73E8' },
-      { format: 'TXT', summary: 'Clean plain text ready for instant search indexing.', accent: '#5F6368' },
-      { format: 'JSON', summary: 'Structured headings and tables ready for your API.', accent: '#34A853' },
+      { format: 'PDF', summary: 'Print-accurate archive ready for signing and client delivery.', accent: '#EA4335' },
+      { format: 'HTML', summary: 'Clean web view ready to embed inside customer portals.', accent: '#1A73E8' },
+      { format: 'TXT', summary: 'Full extracted text ready for legal search and compliance.', accent: '#5F6368' },
+      { format: 'JSON', summary: 'Structured clauses, headings, and tables for your API.', accent: '#34A853' },
     ],
   },
   {
     id: 'xlsx',
-    filename: 'revenue-forecast.xlsx',
+    filename: 'quarterly-ledger.xlsx',
     assetId: 'asset_3d14a92',
     accent: '#34A853',
     icon: FileSpreadsheet,
     representations: [
-      { format: 'JSON', summary: 'Clean row records ready for dashboards and APIs.', accent: '#34A853' },
-      { format: 'CSV', summary: 'Normalized spreadsheet export for data pipelines.', accent: '#1A73E8' },
-      { format: 'PDF', summary: 'Formatted summary ready to share with stakeholders.', accent: '#EA4335' },
-      { format: 'HTML', summary: 'Clean browser table preview without Excel.', accent: '#F9AB00' },
+      { format: 'JSON', summary: 'Typed line items ready for ERP sync and internal APIs.', accent: '#34A853' },
+      { format: 'CSV', summary: 'Normalized spreadsheet export for finance pipelines.', accent: '#1A73E8' },
+      { format: 'PDF', summary: 'Formatted financial summary ready for board review.', accent: '#EA4335' },
+      { format: 'HTML', summary: 'Inspectable browser table without needing Excel.', accent: '#F9AB00' },
     ],
   },
   {
-    id: 'mp4',
-    filename: 'onboarding-tour.mp4',
+    id: 'pdf',
+    filename: 'vendor-invoice.pdf',
     assetId: 'asset_7c05e41',
     accent: '#EA4335',
-    icon: Film,
+    icon: FileCheck2,
     representations: [
-      { format: 'WebM', summary: 'Fast, lightweight playback across modern browsers.', accent: '#1A73E8' },
-      { format: 'Thumbnails', summary: 'Crisp cover previews generated automatically.', accent: '#F9AB00' },
-      { format: 'Audio', summary: 'Isolated audio track ready for podcasts or transcripts.', accent: '#EA4335' },
-      { format: 'Metadata', summary: 'Duration, resolution, and frame details as JSON.', accent: '#34A853' },
+      { format: 'JSON', summary: 'Structured invoice metadata and line items for backends.', accent: '#34A853' },
+      { format: 'TXT', summary: 'Searchable plain text for audit trails and indexing.', accent: '#5F6368' },
+      { format: 'HTML', summary: 'Responsive preview for accounting and approval portals.', accent: '#1A73E8' },
+      { format: 'Page Previews', summary: 'Crisp WebP page images for fast document lists.', accent: '#F9AB00' },
     ],
   },
 ];
@@ -83,8 +83,8 @@ export function Scene03Realization() {
             What if you only had to upload once?
           </h2>
           <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#5F6368]">
-            One file enters DocPool, receives a permanent identity, and serves every compatible
-            format from a single source.
+            One business document enters DocPool, receives a permanent identity, and delivers every
+            format your teams, customer portals, and APIs need.
           </p>
         </motion.div>
 

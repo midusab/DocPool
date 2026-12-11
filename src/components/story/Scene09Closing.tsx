@@ -26,12 +26,12 @@ export function Scene09Closing() {
             className="space-y-7"
           >
             <h2 className="text-[clamp(2.25rem,4.2vw,3.6rem)] font-medium tracking-[-0.03em] leading-[1.08] text-[#202124] [text-wrap:balance]">
-              Stop managing files one format at a time.
+              Stop rebuilding document workflows from scratch.
             </h2>
 
             <p className="text-[17px] sm:text-[18px] leading-[1.65] text-[#5F6368] max-w-xl mx-auto">
-              Build applications that work with files effortlessly. Let DocPool handle the
-              infrastructure.
+              Give your developers a clean document API and your business one reliable source of
+              truth.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
@@ -68,7 +68,7 @@ export function Scene09Closing() {
           <div className="flex items-center gap-2.5">
             <span className="font-medium text-[#202124]">DocPool</span>
             <span aria-hidden="true">·</span>
-            <span>Universal File Infrastructure</span>
+            <span>Document infrastructure for developers and businesses</span>
           </div>
 
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-6">
@@ -81,13 +81,20 @@ export function Scene09Closing() {
             </button>
             <button
               type="button"
+              onClick={() => scrollToSection('businesses')}
+              className="hover:text-[#202124] transition-colors cursor-pointer"
+            >
+              Businesses
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection('developers')}
               className="hover:text-[#202124] transition-colors cursor-pointer"
             >
               Developers
             </button>
             <Link to="/docs" className="hover:text-[#202124] transition-colors">
-              Documentation
+              Docs
             </Link>
             <button
               type="button"

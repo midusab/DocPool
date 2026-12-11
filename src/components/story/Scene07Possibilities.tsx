@@ -2,14 +2,14 @@ import { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  Database,
+  FileSpreadsheet,
   FileText,
-  Film,
+  Presentation,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 interface DomainTrack {
-  id: 'documents' | 'datasets' | 'media';
+  id: 'contracts' | 'financial' | 'decks';
   label: string;
   headline: string;
   summary: string;
@@ -22,55 +22,55 @@ interface DomainTrack {
 
 const DOMAIN_TRACKS: DomainTrack[] = [
   {
-    id: 'documents',
-    label: 'Documents',
-    headline: 'PDF, DOCX, PPTX, EPUB and Markdown',
+    id: 'contracts',
+    label: 'Contracts & Docs',
+    headline: 'DOCX, PDF, RTF and Markdown documents',
     summary:
-      'Preserve complex layouts, typography, slide decks, and long-form publications while serving web-ready HTML, archival PDFs, plain text, or structured JSON on demand.',
+      'Preserve legal clauses, signatures, page layout, and typography while serving archival PDFs, customer portal HTML, searchable plain text, or structured JSON on demand.',
     accent: '#4285F4',
-    sources: ['PDF', 'DOCX', 'PPTX', 'EPUB', 'Markdown'],
+    sources: ['DOCX', 'PDF', 'RTF', 'Markdown', 'ODT'],
     outputs: [
-      { format: 'PDF', note: 'Print-accurate archival rendering' },
-      { format: 'HTML', note: 'Responsive web & portal embeds' },
-      { format: 'TXT', note: 'Search indexing & audit extraction' },
-      { format: 'JSON', note: 'Structured sections & outlines' },
+      { format: 'PDF', note: 'Print-accurate archival & signing copy' },
+      { format: 'HTML', note: 'Responsive client & review portal embeds' },
+      { format: 'TXT', note: 'Full-text search & compliance indexing' },
+      { format: 'JSON', note: 'Structured clauses, headings & tables' },
     ],
-    exampleAsset: 'annual-report.docx → PDF · HTML · TXT · JSON',
+    exampleAsset: 'master-agreement.docx → PDF · HTML · TXT · JSON',
     icon: FileText,
   },
   {
-    id: 'datasets',
-    label: 'Datasets',
-    headline: 'CSV, XLSX, JSON and structured data',
+    id: 'financial',
+    label: 'Spreadsheets & Ledgers',
+    headline: 'XLSX, CSV and financial statements',
     summary:
-      'Ingest multi-sheet workbooks and tabular exports once, then normalize them into clean JSON payloads, CSV streams, or shareable summary documents.',
+      'Ingest multi-sheet workbooks, vendor invoices, and operational exports once, then deliver normalized JSON payloads, clean CSV feeds, or formatted executive PDFs.',
     accent: '#34A853',
-    sources: ['CSV', 'XLSX', 'JSON', 'Structured tables'],
+    sources: ['XLSX', 'CSV', 'TSV', 'Financial PDFs'],
     outputs: [
-      { format: 'JSON', note: 'Typed records for API consumers' },
-      { format: 'CSV', note: 'Normalized RFC-4180 exports' },
-      { format: 'PDF', note: 'Formatted stakeholder snapshots' },
-      { format: 'HTML', note: 'Inspectable browser data tables' },
+      { format: 'JSON', note: 'Typed line items for ERP & billing APIs' },
+      { format: 'CSV', note: 'Normalized RFC-4180 accounting exports' },
+      { format: 'PDF', note: 'Board-ready financial summary snapshots' },
+      { format: 'HTML', note: 'Inspectable browser tables without Excel' },
     ],
-    exampleAsset: 'q4-ledger.xlsx → JSON · CSV · PDF · HTML',
-    icon: Database,
+    exampleAsset: 'quarterly-ledger.xlsx → JSON · CSV · PDF · HTML',
+    icon: FileSpreadsheet,
   },
   {
-    id: 'media',
-    label: 'Media',
-    headline: 'Videos, thumbnails, audio extraction and metadata',
+    id: 'decks',
+    label: 'Decks & Proposals',
+    headline: 'PPTX, board packs and client proposals',
     summary:
-      'Store master video files under a permanent identity and derive adaptive playback streams, crisp poster frames, isolated audio tracks, and technical codec metadata.',
-    accent: '#EA4335',
-    sources: ['MP4', 'MOV', 'WebM', 'Video streams'],
+      'Keep pitch decks, compliance briefings, and customer proposals under one permanent ID while generating lightweight PDFs, crisp slide previews, and searchable transcripts.',
+    accent: '#F9AB00',
+    sources: ['PPTX', 'ODP', 'Slide PDFs', 'Proposals'],
     outputs: [
-      { format: 'WebM / MP4', note: 'Delivery-optimized video streams' },
-      { format: 'Thumbnails', note: 'Keyframe posters in WebP / JPEG' },
-      { format: 'Audio', note: 'Isolated MP3 / WAV extraction' },
-      { format: 'Metadata', note: 'Duration, bitrate, and frame JSON' },
+      { format: 'PDF', note: 'Clean client-shareable slide handouts' },
+      { format: 'Page Previews', note: 'Crisp WebP slide thumbnails for portals' },
+      { format: 'HTML', note: 'Fast browser-native presentation views' },
+      { format: 'TXT', note: 'Slide copy & speaker notes for search' },
     ],
-    exampleAsset: 'product-demo.mp4 → WebM · Thumbnails · Audio · JSON',
-    icon: Film,
+    exampleAsset: 'client-proposal.pptx → PDF · Page Previews · HTML · TXT',
+    icon: Presentation,
   },
 ];
 
@@ -96,7 +96,10 @@ export function Scene07Possibilities() {
   };
 
   return (
-    <section className="bg-white border-b border-[#E8EAED] py-24 lg:py-32 overflow-hidden">
+    <section
+      id="businesses"
+      className="bg-white border-b border-[#E8EAED] py-24 lg:py-32 overflow-hidden"
+    >
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Heading + Horizontal Controls */}
         <motion.div
@@ -108,11 +111,11 @@ export function Scene07Possibilities() {
         >
           <div className="max-w-2xl space-y-4">
             <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-medium tracking-[-0.025em] leading-[1.12] text-[#202124] [text-wrap:balance]">
-              One infrastructure. Many possibilities.
+              Every business document. One consistent API.
             </h2>
             <p className="text-[16px] text-[#5F6368] leading-[1.65]">
-              From editorial documents and financial datasets to video assets, DocPool models
-              every format through one consistent asset architecture.
+              Whether your organization handles legal contracts, financial spreadsheets, or client
+              proposals, DocPool standardizes every document format behind one architecture.
             </p>
           </div>
 

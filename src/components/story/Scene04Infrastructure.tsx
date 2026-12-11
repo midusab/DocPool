@@ -26,9 +26,9 @@ const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'store',
     title: 'Store',
-    summary: 'Preserve original files.',
+    summary: 'Preserve original business documents.',
     detail:
-      'Every uploaded binary is checksummed, versioned, and stored immutably under a permanent Asset ID. Your source document is never overwritten or degraded.',
+      'Every uploaded contract, invoice, or workbook is checksummed, versioned, and stored immutably under a permanent Asset ID. Your source document is never overwritten or degraded.',
     metricLabel: 'Integrity model',
     metricValue: 'Immutable SHA-256 source preservation',
     accent: '#4285F4',
@@ -37,20 +37,20 @@ const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'transform',
     title: 'Transform',
-    summary: 'Generate compatible representations.',
+    summary: 'Generate compatible document formats.',
     detail:
-      'Derive clean PDF, HTML, TXT, JSON, CSV, thumbnails, or audio tracks directly from the canonical source on demand — without managing worker fleets.',
+      'Derive clean PDF, HTML, TXT, JSON, CSV, and crisp page previews directly from the canonical source on demand — without maintaining LibreOffice or PDF worker fleets.',
     metricLabel: 'Execution model',
-    metricValue: 'Deterministic format pipeline',
+    metricValue: 'Deterministic document pipeline',
     accent: '#EA4335',
     icon: RefreshCw,
   },
   {
     id: 'retrieve',
     title: 'Retrieve',
-    summary: 'Access files through secure identifiers and signed URLs.',
+    summary: 'Share documents with scoped signed URLs.',
     detail:
-      'Deliver any representation globally with short-lived cryptographic signed URLs, scoped access policies, and cache-friendly edge routing.',
+      'Deliver any document representation globally with short-lived cryptographic signed URLs, tenant access controls, and verifiable audit trails.',
     metricLabel: 'Access control',
     metricValue: 'Time-bound HMAC signed URLs',
     accent: '#F9AB00',
@@ -59,9 +59,9 @@ const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'integrate',
     title: 'Integrate',
-    summary: 'Connect applications through REST APIs.',
+    summary: 'Connect business apps through REST APIs.',
     detail:
-      'Use one predictable API across web portals, mobile apps, internal tools, and webhooks so every team shares a single file infrastructure contract.',
+      'Use one predictable API across customer portals, CRMs, ERPs, internal tools, and webhooks so engineering and operations share one document layer.',
     metricLabel: 'Developer interface',
     metricValue: 'REST endpoints + typed SDKs + webhooks',
     accent: '#34A853',
@@ -87,11 +87,11 @@ export function Scene04Infrastructure() {
           className="max-w-3xl space-y-5"
         >
           <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-medium tracking-[-0.025em] leading-[1.12] text-[#202124] [text-wrap:balance]">
-            Meet your universal file infrastructure.
+            Built for developers. Trusted by document teams.
           </h2>
           <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#5F6368]">
-            DocPool gives developers one unified infrastructure layer to store, process, transform
-            and distribute digital assets.
+            DocPool gives engineering teams and document-heavy businesses one layer to store
+            immutable originals, convert formats reliably, and deliver files securely.
           </p>
         </motion.div>
 
@@ -187,9 +187,9 @@ export function Scene04Infrastructure() {
                       </div>
                       <div className="mt-4 grid grid-cols-2 gap-4 pt-4 border-t border-[#E8EAED] text-[13px]">
                         <div>
-                          <span className="text-[#5F6368] block text-[12px]">Original file</span>
+                          <span className="text-[#5F6368] block text-[12px]">Original document</span>
                           <span className="text-[#202124] font-medium mt-0.5 block">
-                            annual-report.docx
+                            master-agreement.docx
                           </span>
                         </div>
                         <div>

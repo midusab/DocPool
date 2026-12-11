@@ -12,7 +12,7 @@ const HERO_EXAMPLES: HeroExample[] = [
   {
     id: 'docx',
     label: 'DOCX',
-    filename: 'annual-report.docx',
+    filename: 'master-agreement.docx',
     assetId: 'asset_8f29c10',
     accent: '#4285F4',
     outputs: [
@@ -23,9 +23,22 @@ const HERO_EXAMPLES: HeroExample[] = [
     ],
   },
   {
+    id: 'pdf',
+    label: 'PDF',
+    filename: 'q4-audit-statement.pdf',
+    assetId: 'asset_7c05e41',
+    accent: '#EA4335',
+    outputs: [
+      { format: 'TXT', accent: '#5F6368' },
+      { format: 'JSON', accent: '#34A853' },
+      { format: 'HTML', accent: '#1A73E8' },
+      { format: 'IMG', accent: '#F9AB00' },
+    ],
+  },
+  {
     id: 'xlsx',
     label: 'XLSX',
-    filename: 'q4-forecast.xlsx',
+    filename: 'quarterly-ledger.xlsx',
     assetId: 'asset_3d14a92',
     accent: '#34A853',
     outputs: [
@@ -38,7 +51,7 @@ const HERO_EXAMPLES: HeroExample[] = [
   {
     id: 'pptx',
     label: 'PPTX',
-    filename: 'board-deck.pptx',
+    filename: 'client-proposal.pptx',
     assetId: 'asset_6a42b18',
     accent: '#F9AB00',
     outputs: [
@@ -46,19 +59,6 @@ const HERO_EXAMPLES: HeroExample[] = [
       { format: 'HTML', accent: '#1A73E8' },
       { format: 'IMG', accent: '#F9AB00' },
       { format: 'TXT', accent: '#5F6368' },
-    ],
-  },
-  {
-    id: 'mp4',
-    label: 'Video',
-    filename: 'product-tour.mp4',
-    assetId: 'asset_7c05e41',
-    accent: '#EA4335',
-    outputs: [
-      { format: 'WEBM', accent: '#1A73E8' },
-      { format: 'THUMB', accent: '#F9AB00' },
-      { format: 'MP3', accent: '#EA4335' },
-      { format: 'JSON', accent: '#34A853' },
     ],
   },
 ];
@@ -95,9 +95,9 @@ export function Scene01Hero() {
             </h1>
 
             <p className="text-[17px] sm:text-[18px] leading-[1.65] text-[#5F6368] max-w-[48ch]">
-              Documents, datasets, presentations and videos power the digital world. But moving,
-              transforming and delivering them across applications remains unnecessarily
-              complicated.
+              Built for developers and document-driven businesses. Store contracts, invoices,
+              spreadsheets, and reports once — then serve clean PDF, HTML, CSV, text, or JSON across
+              every application and team.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">

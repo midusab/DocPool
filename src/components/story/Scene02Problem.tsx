@@ -13,50 +13,50 @@ const FRICTION_STAGES: FrictionStage[] = [
   {
     id: 'upload',
     stage: 'Upload',
-    obstacle: 'Duplicate files',
+    obstacle: 'Duplicate copies',
     detail:
-      'The same document is uploaded separately to your web app, mobile backend, and customer portal — multiplying copies from day one.',
-    system: 'App Upload Form',
+      'The same contract, invoice, or report gets uploaded separately into client portals, CRM records, and internal drives from day one.',
+    system: 'Client Portal & CRM',
   },
   {
     id: 'storage',
     stage: 'Storage',
-    obstacle: 'Scattered storage',
+    obstacle: 'Fragmented records',
     detail:
-      'Originals land in one object bucket while thumbnails, exports, and backups drift across unlinked folders and cloud accounts.',
-    system: 'Unlinked Object Buckets',
+      'Signed originals live in one cloud bucket while exported PDFs, spreadsheet extracts, and backups drift across unlinked folders.',
+    system: 'Shared Drives & Buckets',
   },
   {
     id: 'conversion',
-    stage: 'Conversion tool',
-    obstacle: 'Incompatible formats',
+    stage: 'Conversion',
+    obstacle: 'Broken formatting',
     detail:
-      'Teams bolt on brittle third-party converters or headless browser scripts that break on complex fonts, tables, or large spreadsheets.',
-    system: 'Ad-hoc Worker Queue',
+      'Engineering teams maintain brittle office-converter workers and headless scripts that break on tables, legal clauses, and multi-sheet ledgers.',
+    system: 'Custom Worker Scripts',
   },
   {
-    id: 'download',
-    stage: 'Download',
-    obstacle: 'Broken links',
+    id: 'review',
+    stage: 'Review & export',
+    obstacle: 'Outdated revisions',
     detail:
-      'Users download local exports or share raw storage paths that expire, return 403 errors, or point to outdated revisions.',
-    system: 'Manual Export Link',
+      'Operations and finance teams email static exports or raw storage links that expire, leak access, or point to stale versions.',
+    system: 'Email & Static Links',
   },
   {
-    id: 'another-app',
-    stage: 'Another application',
+    id: 'downstream',
+    stage: 'Downstream apps',
     obstacle: 'Repeated integrations',
     detail:
-      'When your analytics service, mobile client, or LMS needs the same asset, engineers rewrite parsing and auth logic all over again.',
-    system: 'Downstream Service',
+      'Every time billing, search indexing, compliance review, or a customer portal needs the same document, developers rewrite parsing and auth.',
+    system: 'ERP, Billing & Search',
   },
   {
-    id: 're-upload',
+    id: 'archive',
     stage: 'Re-upload',
-    obstacle: 'Lost source of truth',
+    obstacle: 'Lost audit trail',
     detail:
-      'Converted copies get re-uploaded into another system with a new filename, severing all connection to the original file.',
-    system: 'External Platform',
+      'Converted copies are re-uploaded into downstream systems under new filenames, breaking provenance back to the original document.',
+    system: 'Compliance & Archive',
   },
 ];
 
@@ -83,11 +83,12 @@ export function Scene02Problem() {
           className="max-w-2xl space-y-5"
         >
           <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-medium tracking-[-0.025em] leading-[1.12] text-[#202124] [text-wrap:balance]">
-            One file. Too many obstacles.
+            One business document. Too many broken workflows.
           </h2>
           <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#5F6368]">
-            Follow a single file as it tries to move across modern software. Every hop introduces a
-            new tool, a new copy, and another point of failure.
+            Follow a single contract, invoice, or financial report across a growing company. Every
+            handoff between teams and software introduces duplicate copies, manual exports, and
+            fragile code.
           </p>
         </motion.div>
 
@@ -98,11 +99,11 @@ export function Scene02Problem() {
             <span aria-hidden="true" className="text-[#BDC1C6]">→</span>
             <span className="font-medium text-[#202124]">Storage</span>
             <span aria-hidden="true" className="text-[#BDC1C6]">→</span>
-            <span className="font-medium text-[#202124]">Conversion tool</span>
+            <span className="font-medium text-[#202124]">Conversion</span>
             <span aria-hidden="true" className="text-[#BDC1C6]">→</span>
-            <span className="font-medium text-[#202124]">Download</span>
+            <span className="font-medium text-[#202124]">Review &amp; export</span>
             <span aria-hidden="true" className="text-[#BDC1C6]">→</span>
-            <span className="font-medium text-[#202124]">Another application</span>
+            <span className="font-medium text-[#202124]">Downstream apps</span>
             <span aria-hidden="true" className="text-[#BDC1C6]">→</span>
             <span className="font-medium text-[#202124]">Re-upload</span>
           </div>
@@ -168,7 +169,8 @@ export function Scene02Problem() {
           className="mt-16 pt-10 border-t border-[#DADCE0] max-w-3xl"
         >
           <p className="text-[22px] sm:text-[26px] font-medium tracking-[-0.02em] leading-snug text-[#202124] [text-wrap:balance]">
-            File management shouldn&apos;t require a different solution for every application.
+            Managing business documents shouldn&apos;t require custom glue code for every team and
+            application.
           </p>
         </motion.div>
       </div>

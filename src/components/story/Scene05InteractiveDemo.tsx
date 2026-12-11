@@ -3,7 +3,7 @@ import { Check, Copy, FileText, Loader2, RotateCcw, Upload } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { toast } from 'sonner';
 
-type OutputFormat = 'pdf' | 'html' | 'txt';
+type OutputFormat = 'pdf' | 'html' | 'txt' | 'json';
 type DemoPhase = 'idle' | 'uploaded' | 'converting' | 'ready';
 
 const FORMAT_OPTIONS: {
@@ -18,21 +18,28 @@ const FORMAT_OPTIONS: {
     label: 'PDF',
     size: '2.8 MB',
     accent: '#EA4335',
-    note: 'Print-ready PDF generated from your preserved DOCX.',
+    note: 'Archival, print-ready PDF generated from your canonical DOCX contract.',
   },
   {
     id: 'html',
     label: 'HTML',
     size: '612 KB',
     accent: '#1A73E8',
-    note: 'Clean web markup ready to embed in any browser.',
+    note: 'Clean web markup ready to render directly in client portals.',
   },
   {
     id: 'txt',
     label: 'TXT',
     size: '142 KB',
+    accent: '#5F6368',
+    note: 'Searchable plain text extracted for legal discovery and compliance.',
+  },
+  {
+    id: 'json',
+    label: 'JSON',
+    size: '218 KB',
     accent: '#34A853',
-    note: 'Plain searchable text extracted from every section.',
+    note: 'Structured clauses, headings, and tables ready for your backend API.',
   },
 ];
 
@@ -110,8 +117,8 @@ export function Scene05InteractiveDemo() {
             See how simple it feels.
           </h2>
           <p className="text-[16px] sm:text-[18px] text-[#5F6368] leading-[1.65]">
-            Simulate uploading one DOCX file, get a permanent asset ID, and pull any format with a
-            single click.
+            Simulate uploading one business contract, get a permanent asset ID, and pull PDF, HTML,
+            plain text, or structured JSON with a single click.
           </p>
         </motion.div>
 
@@ -132,8 +139,8 @@ export function Scene05InteractiveDemo() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-[17px] font-medium text-[#202124]">annual-report.docx</p>
-                  <p className="text-[14px] text-[#5F6368] tabular-nums">4.2 MB · Sample file</p>
+                  <p className="text-[17px] font-medium text-[#202124]">master-agreement.docx</p>
+                  <p className="text-[14px] text-[#5F6368] tabular-nums">4.2 MB · Sample business contract</p>
                 </div>
 
                 <button
@@ -162,7 +169,7 @@ export function Scene05InteractiveDemo() {
                     </div>
                     <div className="min-w-0">
                       <p className="text-[15px] font-medium text-[#202124] truncate">
-                        annual-report.docx
+                        master-agreement.docx
                       </p>
                       <p className="text-[13px] text-[#5F6368]">
                         Saved as <span className="font-medium text-[#1A73E8]">asset_8f29c10</span>
@@ -185,7 +192,7 @@ export function Scene05InteractiveDemo() {
                   <p className="text-[14px] font-medium text-[#202124]">
                     Choose a format to access
                   </p>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {FORMAT_OPTIONS.map((opt) => {
                       const active = selectedFormat === opt.id;
                       return (

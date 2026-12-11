@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Briefcase,
-  Globe,
-  GraduationCap,
+  Building2,
+  Landmark,
   LayoutGrid,
-  Smartphone,
+  Scale,
   Terminal,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -19,73 +19,73 @@ interface EcosystemTarget {
   endpoint: string;
   description: string;
   accent: string;
-  icon: typeof Globe;
+  icon: typeof Scale;
 }
 
 const ECOSYSTEM_TARGETS: EcosystemTarget[] = [
   {
-    id: 'websites',
-    name: 'Websites',
-    role: 'Editorial & customer portals',
-    formats: 'HTML · PDF · WebP',
-    endpoint: 'GET /v1/assets/{id}/content?format=html',
+    id: 'legal',
+    name: 'Legal & compliance',
+    role: 'Contracts, NDAs & regulatory filings',
+    formats: 'Signed PDF · TXT · Audit JSON',
+    endpoint: 'GET /v1/assets/{id}/content?format=pdf',
     description:
-      'Render responsive HTML previews, downloadable whitepapers, and crisp cover thumbnails directly from one canonical source file.',
+      'Preserve immutable executed originals with SHA-256 checksums while delivering archival PDFs and extracted text for clause search and compliance audits.',
     accent: '#4285F4',
-    icon: Globe,
+    icon: Scale,
   },
   {
-    id: 'mobile',
-    name: 'Mobile applications',
-    role: 'iOS & Android clients',
-    formats: 'Thumbnails · Adaptive video · PDF',
-    endpoint: 'GET /v1/assets/{id}/content?format=webp',
+    id: 'finance',
+    name: 'Finance & accounting',
+    role: 'Invoices, ledgers & audit packs',
+    formats: 'CSV · JSON · PDF',
+    endpoint: 'GET /v1/assets/{id}/content?format=csv',
     description:
-      'Deliver bandwidth-aware assets and compact signed URLs tailored to mobile screens without forcing clients to parse heavy office files.',
+      'Turn uploaded spreadsheets and vendor statements into clean CSV feeds, structured JSON line items, and board-ready PDFs without manual re-exporting.',
     accent: '#34A853',
-    icon: Smartphone,
+    icon: Landmark,
   },
   {
     id: 'saas',
-    name: 'SaaS platforms',
-    role: 'Multi-tenant customer workflows',
-    formats: 'PDF · JSON · CSV',
-    endpoint: 'GET /v1/assets/{id}/content?format=json',
+    name: 'B2B SaaS products',
+    role: 'Multi-tenant document workflows',
+    formats: 'HTML · PDF · Page Previews',
+    endpoint: 'GET /v1/assets/{id}/content?format=html',
     description:
-      'Unify user uploads, automated report exports, and tenant-scoped file permissions under one consistent infrastructure layer.',
+      'Power in-app document previews, tenant-scoped downloads, and customer report exports without building or scaling your own conversion workers.',
     accent: '#1A73E8',
     icon: LayoutGrid,
   },
   {
-    id: 'lms',
-    name: 'Learning management systems',
-    role: 'Courses & digital curricula',
-    formats: 'EPUB · PDF · Slides · Video',
-    endpoint: 'GET /v1/assets/{id}/content?format=epub',
+    id: 'realestate',
+    name: 'Real estate & insurance',
+    role: 'Leases, policies & claims packets',
+    formats: 'PDF · TXT · Structured JSON',
+    endpoint: 'GET /v1/assets/{id}/content?format=json',
     description:
-      'Publish courseware once and serve readers, slide viewers, lecture videos, and extracted text transcripts across every student device.',
+      'Keep multi-party closing packets, disclosures, and underwriting documents accessible across agent portals, mobile apps, and back-office systems.',
     accent: '#F9AB00',
-    icon: GraduationCap,
+    icon: Building2,
   },
   {
-    id: 'business',
-    name: 'Business software',
-    role: 'ERP, CRM & legal systems',
-    formats: 'DOCX · XLSX · Signed PDF',
+    id: 'operations',
+    name: 'Operations & ERP',
+    role: 'Procurement, HR & CRM records',
+    formats: 'DOCX · XLSX · PDF',
     endpoint: 'GET /v1/assets/{id}/content?format=pdf',
     description:
-      'Keep contracts, invoices, and operational spreadsheets synchronized across departments with verifiable checksums and version history.',
+      'Synchronize purchase orders, onboarding paperwork, and SOPs across internal departments from one permanent asset ID with full version history.',
     accent: '#EA4335',
     icon: Briefcase,
   },
   {
     id: 'developer',
-    name: 'Developer applications',
-    role: 'Pipelines, APIs & automation',
+    name: 'Developer pipelines',
+    role: 'APIs, search indexing & automation',
     formats: 'JSON · TXT · Webhooks',
     endpoint: 'POST /v1/assets/{id}/representations',
     description:
-      'Trigger conversions programmatically, subscribe to signed webhook events, and feed clean extracted text or datasets into internal tools.',
+      'Trigger batch conversions programmatically, subscribe to signed webhook events, and feed clean extracted text or JSON straight into search and backend jobs.',
     accent: '#34A853',
     icon: Terminal,
   },
@@ -96,18 +96,18 @@ const PRICING_TIERS = [
     name: 'Developer',
     price: '$0',
     cadence: 'per month',
-    summary: 'Start building and testing file workflows immediately.',
-    details: '10 GB storage · 2,500 conversions/mo · Signed URLs & REST API',
+    summary: 'Build and test document ingestion, conversion, and API delivery.',
+    details: '10 GB document vault · 2,500 conversions/mo · REST API, SDKs & signed URLs',
     cta: 'Start free',
     to: '/dashboard',
     featured: false,
   },
   {
-    name: 'Growth',
+    name: 'Business',
     price: '$79',
     cadence: 'per month',
-    summary: 'Production infrastructure for growing SaaS products and teams.',
-    details: '500 GB storage · 100,000 conversions/mo · Webhooks & custom TTL policies',
+    summary: 'Production document infrastructure for B2B apps and operations teams.',
+    details: '500 GB document vault · 100,000 conversions/mo · Webhooks, versioning & audit logs',
     cta: 'Open workspace',
     to: '/dashboard',
     featured: true,
@@ -116,8 +116,8 @@ const PRICING_TIERS = [
     name: 'Enterprise',
     price: 'Custom',
     cadence: 'annual contract',
-    summary: 'Dedicated throughput, regional residency, and SLA guarantees.',
-    details: 'Unlimited assets · Private VPC endpoints · SOC 2 & audit exports',
+    summary: 'Dedicated throughput, regional data residency, and compliance SLAs.',
+    details: 'Unlimited documents · Private VPC & SSO · SOC 2 compliance & retention policies',
     cta: 'Explore API docs',
     to: '/docs',
     featured: false,
@@ -144,11 +144,12 @@ export function Scene08Ecosystem() {
             className="max-w-3xl space-y-5"
           >
             <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-medium tracking-[-0.025em] leading-[1.12] text-[#202124] [text-wrap:balance]">
-              Your files. Wherever your applications need them.
+              Where developers and document-driven businesses meet.
             </h2>
             <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#5F6368]">
-              DocPool sits quietly beneath your product stack as the shared file layer — delivering
-              the exact format each destination expects from one permanent asset record.
+              DocPool sits quietly beneath your software stack as the shared document layer —
+              serving legal, finance, operations, and customer applications from one permanent
+              record.
             </p>
           </motion.div>
 
@@ -245,10 +246,10 @@ export function Scene08Ecosystem() {
           <div className="max-w-2xl space-y-4">
             <p className="text-[14px] font-medium text-[#1A73E8]">Pricing</p>
             <h2 className="text-[clamp(1.9rem,3.3vw,2.75rem)] font-medium tracking-[-0.025em] leading-[1.14] text-[#202124] [text-wrap:balance]">
-              Predictable infrastructure pricing.
+              Transparent pricing for engineering and business teams.
             </h2>
             <p className="text-[16px] text-[#5F6368] leading-[1.65]">
-              Pay for canonical storage and transformations — never per duplicate file copy.
+              Pay for canonical document storage and transformations — never per duplicate copy.
             </p>
           </div>
 

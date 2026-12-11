@@ -32,7 +32,7 @@ print(pdf.url)`,
     label: 'cURL',
     code: `curl -X POST https://api.docpool.dev/v1/assets \\
   -H "Authorization: Bearer dp_live_98a4..." \\
-  -F "file=@annual-report.docx"
+  -F "file=@master-agreement.docx"
 
 curl "https://api.docpool.dev/v1/assets/asset_8f29c10/content?format=pdf" \\
   -H "Authorization: Bearer dp_live_98a4..."`,
@@ -41,28 +41,28 @@ curl "https://api.docpool.dev/v1/assets/asset_8f29c10/content?format=pdf" \\
 
 const DEVELOPER_CAPABILITIES = [
   {
-    title: 'REST API',
-    description: 'Predictable resource URLs for ingestion, representations, and job status.',
+    title: 'Document REST API',
+    description: 'Predictable resource URLs for document upload, format conversion, and text extraction.',
   },
   {
-    title: 'Secure signed URLs',
-    description: 'Issue short-lived cryptographic URLs scoped per representation and audience.',
+    title: 'Scoped signed URLs',
+    description: 'Issue expiring cryptographic URLs per tenant, document version, and target format.',
   },
   {
-    title: 'API keys',
-    description: 'Environment-isolated live and test keys with granular read and write scopes.',
+    title: 'Environment API keys',
+    description: 'Isolated live and test credentials with granular read, write, and audit scopes.',
   },
   {
-    title: 'Format negotiation',
-    description: 'Request compatible formats via query parameter without maintaining converters.',
+    title: 'On-demand format negotiation',
+    description: 'Request PDF, HTML, CSV, TXT, or JSON via query parameter without running worker fleets.',
   },
   {
-    title: 'Webhooks',
-    description: 'Receive signed HTTP callbacks the instant asynchronous transformations finish.',
+    title: 'Signed webhooks',
+    description: 'Receive verified HTTP callbacks the moment batch document conversions complete.',
   },
   {
-    title: 'SDK integrations',
-    description: 'Lightweight clients for TypeScript, Python, Go, and direct HTTP workflows.',
+    title: 'Typed SDK integrations',
+    description: 'Lightweight clients for TypeScript, Python, Go, and direct backend HTTP pipelines.',
   },
 ];
 
@@ -113,11 +113,11 @@ export function Scene06Developers() {
           className="max-w-3xl space-y-5"
         >
           <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-medium tracking-[-0.025em] leading-[1.12] text-[#202124] [text-wrap:balance]">
-            One integration. A whole new file workflow.
+            Built for developers shipping document workflows.
           </h2>
           <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#5F6368]">
-            Replace brittle conversion pipelines, storage glue code, and expiring download links
-            with a handful of clean API calls.
+            Replace self-hosted LibreOffice containers, brittle PDF parsers, and expiring storage
+            links with two clean API calls.
           </p>
         </motion.div>
 
@@ -204,11 +204,11 @@ export function Scene06Developers() {
                 }`}
               >
                 <div className="flex items-center justify-between text-[13px]">
-                  <span className="font-medium text-[#1A73E8]">Upload file</span>
+                  <span className="font-medium text-[#1A73E8]">Upload document</span>
                   <span className="text-[#5F6368]">POST /v1/assets</span>
                 </div>
                 <p className="mt-2 text-[14px] font-medium text-[#202124]">
-                  {runState === 'idle' ? 'Sending annual-report.docx...' : 'Created asset_8f29c10'}
+                  {runState === 'idle' ? 'Sending master-agreement.docx...' : 'Created asset_8f29c10'}
                 </p>
               </div>
 
