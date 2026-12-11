@@ -24,6 +24,28 @@ interface EcosystemTarget {
 
 const ECOSYSTEM_TARGETS: EcosystemTarget[] = [
   {
+    id: 'developer',
+    name: 'Developer pipelines',
+    role: 'APIs, search indexing & automation',
+    formats: 'JSON · TXT · Webhooks',
+    endpoint: 'POST /v1/assets/{id}/representations',
+    description:
+      'Trigger batch conversions programmatically, subscribe to signed webhook events, and feed clean extracted text or JSON straight into search and backend jobs.',
+    accent: '#1A73E8',
+    icon: Terminal,
+  },
+  {
+    id: 'saas',
+    name: 'B2B SaaS products',
+    role: 'Multi-tenant document workflows',
+    formats: 'HTML · PDF · Page Previews',
+    endpoint: 'GET /v1/assets/{id}/content?format=html',
+    description:
+      'Power in-app document previews, tenant-scoped downloads, and customer report exports without building or scaling your own conversion workers.',
+    accent: '#4285F4',
+    icon: LayoutGrid,
+  },
+  {
     id: 'legal',
     name: 'Legal & compliance',
     role: 'Contracts, NDAs & regulatory filings',
@@ -31,7 +53,7 @@ const ECOSYSTEM_TARGETS: EcosystemTarget[] = [
     endpoint: 'GET /v1/assets/{id}/content?format=pdf',
     description:
       'Preserve immutable executed originals with SHA-256 checksums while delivering archival PDFs and extracted text for clause search and compliance audits.',
-    accent: '#4285F4',
+    accent: '#34A853',
     icon: Scale,
   },
   {
@@ -42,19 +64,8 @@ const ECOSYSTEM_TARGETS: EcosystemTarget[] = [
     endpoint: 'GET /v1/assets/{id}/content?format=csv',
     description:
       'Turn uploaded spreadsheets and vendor statements into clean CSV feeds, structured JSON line items, and board-ready PDFs without manual re-exporting.',
-    accent: '#34A853',
+    accent: '#F9AB00',
     icon: Landmark,
-  },
-  {
-    id: 'saas',
-    name: 'B2B SaaS products',
-    role: 'Multi-tenant document workflows',
-    formats: 'HTML · PDF · Page Previews',
-    endpoint: 'GET /v1/assets/{id}/content?format=html',
-    description:
-      'Power in-app document previews, tenant-scoped downloads, and customer report exports without building or scaling your own conversion workers.',
-    accent: '#1A73E8',
-    icon: LayoutGrid,
   },
   {
     id: 'realestate',
@@ -64,7 +75,7 @@ const ECOSYSTEM_TARGETS: EcosystemTarget[] = [
     endpoint: 'GET /v1/assets/{id}/content?format=json',
     description:
       'Keep multi-party closing packets, disclosures, and underwriting documents accessible across agent portals, mobile apps, and back-office systems.',
-    accent: '#F9AB00',
+    accent: '#EA4335',
     icon: Building2,
   },
   {
@@ -75,19 +86,8 @@ const ECOSYSTEM_TARGETS: EcosystemTarget[] = [
     endpoint: 'GET /v1/assets/{id}/content?format=pdf',
     description:
       'Synchronize purchase orders, onboarding paperwork, and SOPs across internal departments from one permanent asset ID with full version history.',
-    accent: '#EA4335',
-    icon: Briefcase,
-  },
-  {
-    id: 'developer',
-    name: 'Developer pipelines',
-    role: 'APIs, search indexing & automation',
-    formats: 'JSON · TXT · Webhooks',
-    endpoint: 'POST /v1/assets/{id}/representations',
-    description:
-      'Trigger batch conversions programmatically, subscribe to signed webhook events, and feed clean extracted text or JSON straight into search and backend jobs.',
     accent: '#34A853',
-    icon: Terminal,
+    icon: Briefcase,
   },
 ];
 
@@ -96,7 +96,7 @@ const PRICING_TIERS = [
     name: 'Developer',
     price: '$0',
     cadence: 'per month',
-    summary: 'Build and test document ingestion, conversion, and API delivery.',
+    summary: 'Start immediately with an API key, SDKs, and sandbox documents.',
     details: '10 GB document vault · 2,500 conversions/mo · REST API, SDKs & signed URLs',
     cta: 'Sign up',
     to: '/signup',
@@ -126,10 +126,10 @@ const PRICING_TIERS = [
 
 export function Scene08Ecosystem() {
   const shouldReduceMotion = useReducedMotion();
-  const [selectedTargetId, setSelectedTargetId] = useState<string>('saas');
+  const [selectedTargetId, setSelectedTargetId] = useState<string>('developer');
 
   const activeTarget =
-    ECOSYSTEM_TARGETS.find((item) => item.id === selectedTargetId) ?? ECOSYSTEM_TARGETS[2];
+    ECOSYSTEM_TARGETS.find((item) => item.id === selectedTargetId) ?? ECOSYSTEM_TARGETS[0];
 
   return (
     <>
@@ -144,12 +144,11 @@ export function Scene08Ecosystem() {
             className="max-w-3xl space-y-5"
           >
             <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-medium tracking-[-0.025em] leading-[1.12] text-[#202124] [text-wrap:balance]">
-              Where developers and document-driven businesses meet.
+              Built for developers. Ready for every business team.
             </h2>
             <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#5F6368]">
-              DocPool sits quietly beneath your software stack as the shared document layer —
-              serving legal, finance, operations, and customer applications from one permanent
-              record.
+              Integrate once in your codebase, then serve engineering pipelines, SaaS products, and
+              legal, finance, and operations workflows from one permanent document layer.
             </p>
           </motion.div>
 
@@ -246,10 +245,10 @@ export function Scene08Ecosystem() {
           <div className="max-w-2xl space-y-4">
             <p className="text-[14px] font-medium text-[#1A73E8]">Pricing</p>
             <h2 className="text-[clamp(1.9rem,3.3vw,2.75rem)] font-medium tracking-[-0.025em] leading-[1.14] text-[#202124] [text-wrap:balance]">
-              Transparent pricing for engineering and business teams.
+              Start free with an API key. Scale predictably.
             </h2>
             <p className="text-[16px] text-[#5F6368] leading-[1.65]">
-              Pay for canonical document storage and transformations — never per duplicate copy.
+              Pay for canonical document storage and conversions — never per duplicate file copy.
             </p>
           </div>
 

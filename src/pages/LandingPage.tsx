@@ -17,11 +17,11 @@ export function LandingPage() {
         <StoryNav />
         <main>
           <Scene01Hero />
-          <Scene02Problem />
+          <Scene06Developers />
           <Scene03Realization />
           <Scene04Infrastructure />
           <Scene05InteractiveDemo />
-          <Scene06Developers />
+          <Scene02Problem />
           <Scene07Possibilities />
           <Scene08Ecosystem />
           <Scene09Closing />

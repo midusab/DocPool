@@ -83,12 +83,11 @@ export function Scene02Problem() {
           className="max-w-2xl space-y-5"
         >
           <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-medium tracking-[-0.025em] leading-[1.12] text-[#202124] [text-wrap:balance]">
-            One business document. Too many broken workflows.
+            Stop maintaining fragile document pipelines.
           </h2>
           <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#5F6368]">
-            Follow a single contract, invoice, or financial report across a growing company. Every
-            handoff between teams and software introduces duplicate copies, manual exports, and
-            fragile code.
+            Without a shared document API, every feature that touches contracts, invoices, or
+            spreadsheets turns into duplicate buckets, flaky converters, and repeated parsing code.
           </p>
         </motion.div>
 
@@ -169,8 +168,7 @@ export function Scene02Problem() {
           className="mt-16 pt-10 border-t border-[#DADCE0] max-w-3xl"
         >
           <p className="text-[22px] sm:text-[26px] font-medium tracking-[-0.02em] leading-snug text-[#202124] [text-wrap:balance]">
-            Managing business documents shouldn&apos;t require custom glue code for every team and
-            application.
+            Ship document features in hours — not months of storage and conversion glue code.
           </p>
         </motion.div>
       </div>

@@ -88,9 +88,9 @@ export function Scene01Hero() {
             </h1>
 
             <p className="text-[17px] sm:text-[18px] leading-[1.65] text-[#5F6368] max-w-[48ch]">
-              Built for developers and document-driven businesses. Store contracts, invoices,
-              spreadsheets, and reports once — then serve clean PDF, HTML, CSV, text, or JSON across
-              every application and team.
+              Developer-first document infrastructure. Use one REST API and typed SDK to store
+              contracts, invoices, spreadsheets, and reports once — and serve PDF, HTML, CSV, text,
+              or JSON on demand.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -152,12 +152,15 @@ export function Scene01Hero() {
               {/* Unobstructed 3D Prism Viewport */}
               <DocPoolPrism3D source={current} reducedMotion={Boolean(shouldReduceMotion)} />
 
-              {/* Clean Footer Summary */}
+              {/* Clean API Footer Summary */}
               <div className="px-1 pt-2 border-t border-[#E8EAED] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#5F6368]">
+                <span className="truncate">
+                  <span className="font-medium text-[#1A73E8]">GET</span>{' '}
+                  /v1/assets/{current.assetId}/content?format={current.outputs[0].format.toLowerCase()}
+                </span>
                 <span>
                   Outputs: {current.outputs.map((o) => o.format).join(' · ')}
                 </span>
-                <span>Move pointer to inspect</span>
               </div>
             </div>
           </div>

@@ -26,12 +26,12 @@ export function Scene09Closing() {
             className="space-y-7"
           >
             <h2 className="text-[clamp(2.25rem,4.2vw,3.6rem)] font-medium tracking-[-0.03em] leading-[1.08] text-[#202124] [text-wrap:balance]">
-              Stop rebuilding document workflows from scratch.
+              Ship document workflows without the infrastructure headache.
             </h2>
 
             <p className="text-[17px] sm:text-[18px] leading-[1.65] text-[#5F6368] max-w-xl mx-auto">
-              Give your developers a clean document API and your business one reliable source of
-              truth.
+              Create a developer account, grab an API key, and serve contracts, spreadsheets, and
+              reports in any format.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
@@ -74,6 +74,13 @@ export function Scene09Closing() {
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-6">
             <button
               type="button"
+              onClick={() => scrollToSection('developers')}
+              className="hover:text-[#202124] transition-colors cursor-pointer"
+            >
+              Developers
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection('platform')}
               className="hover:text-[#202124] transition-colors cursor-pointer"
             >
@@ -84,14 +91,7 @@ export function Scene09Closing() {
               onClick={() => scrollToSection('businesses')}
               className="hover:text-[#202124] transition-colors cursor-pointer"
             >
-              Businesses
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('developers')}
-              className="hover:text-[#202124] transition-colors cursor-pointer"
-            >
-              Developers
+              Formats
             </button>
             <Link to="/docs" className="hover:text-[#202124] transition-colors">
               Docs

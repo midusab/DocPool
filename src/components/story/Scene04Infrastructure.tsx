@@ -87,11 +87,11 @@ export function Scene04Infrastructure() {
           className="max-w-3xl space-y-5"
         >
           <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-medium tracking-[-0.025em] leading-[1.12] text-[#202124] [text-wrap:balance]">
-            Built for developers. Trusted by document teams.
+            Document infrastructure engineered for developers.
           </h2>
           <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#5F6368]">
-            DocPool gives engineering teams and document-heavy businesses one layer to store
-            immutable originals, convert formats reliably, and deliver files securely.
+            Store immutable originals, run deterministic conversions, issue scoped signed URLs, and
+            power every business application behind one predictable API.
           </p>
         </motion.div>
 

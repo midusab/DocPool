@@ -6,9 +6,10 @@ import { toast } from 'sonner';
 
 type SdkLang = 'javascript' | 'python' | 'curl';
 
-const CODE_EXAMPLES: Record<SdkLang, { label: string; code: string }> = {
+const CODE_EXAMPLES: Record<SdkLang, { label: string; install: string; code: string }> = {
   javascript: {
     label: 'JavaScript',
+    install: 'npm install @docpool/sdk',
     code: `const asset = await docpool.upload(file);
 
 const pdf = await docpool.get(asset.id, {
@@ -19,6 +20,7 @@ console.log(pdf.url);`,
   },
   python: {
     label: 'Python',
+    install: 'pip install docpool',
     code: `asset = docpool.upload(file)
 
 pdf = docpool.get(
@@ -30,6 +32,7 @@ print(pdf.url)`,
   },
   curl: {
     label: 'cURL',
+    install: 'https://api.docpool.dev/v1',
     code: `curl -X POST https://api.docpool.dev/v1/assets \\
   -H "Authorization: Bearer dp_live_98a4..." \\
   -F "file=@master-agreement.docx"
@@ -113,11 +116,11 @@ export function Scene06Developers() {
           className="max-w-3xl space-y-5"
         >
           <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-medium tracking-[-0.025em] leading-[1.12] text-[#202124] [text-wrap:balance]">
-            Built for developers shipping document workflows.
+            Two API calls from upload to any format.
           </h2>
           <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#5F6368]">
-            Replace self-hosted LibreOffice containers, brittle PDF parsers, and expiring storage
-            links with two clean API calls.
+            Skip self-hosted LibreOffice workers, brittle PDF parsers, and expiring storage scripts.
+            Upload a document once and request any format through a single REST API or SDK.
           </p>
         </motion.div>
 
@@ -176,7 +179,7 @@ export function Scene06Developers() {
             </pre>
 
             <div className="px-5 py-3.5 border-t border-[#3C4043] flex items-center justify-between text-[12px] text-[#9AA0A6]">
-              <span>@docpool/sdk</span>
+              <span>{CODE_EXAMPLES[lang].install}</span>
               <span>REST API</span>
             </div>
           </div>

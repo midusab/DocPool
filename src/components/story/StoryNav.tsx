@@ -72,6 +72,13 @@ export function StoryNav() {
         >
           <button
             type="button"
+            onClick={() => handleAnchorClick('developers')}
+            className="py-1 hover:text-[#202124] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[#1A73E8]"
+          >
+            Developers
+          </button>
+          <button
+            type="button"
             onClick={() => handleAnchorClick('platform')}
             className="py-1 hover:text-[#202124] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[#1A73E8]"
           >
@@ -82,14 +89,7 @@ export function StoryNav() {
             onClick={() => handleAnchorClick('businesses')}
             className="py-1 hover:text-[#202124] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[#1A73E8]"
           >
-            Businesses
-          </button>
-          <button
-            type="button"
-            onClick={() => handleAnchorClick('developers')}
-            className="py-1 hover:text-[#202124] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[#1A73E8]"
-          >
-            Developers
+            Formats
           </button>
           <Link
             to="/docs"
@@ -147,6 +147,13 @@ export function StoryNav() {
             <nav aria-label="Mobile navigation" className="flex flex-col gap-2 text-[15px] font-medium text-[#3C4043]">
               <button
                 type="button"
+                onClick={() => handleAnchorClick('developers')}
+                className="text-left py-2.5 px-3 rounded-lg hover:bg-[#F1F3F4] transition-colors cursor-pointer"
+              >
+                Developers
+              </button>
+              <button
+                type="button"
                 onClick={() => handleAnchorClick('platform')}
                 className="text-left py-2.5 px-3 rounded-lg hover:bg-[#F1F3F4] transition-colors cursor-pointer"
               >
@@ -157,14 +164,7 @@ export function StoryNav() {
                 onClick={() => handleAnchorClick('businesses')}
                 className="text-left py-2.5 px-3 rounded-lg hover:bg-[#F1F3F4] transition-colors cursor-pointer"
               >
-                Businesses
-              </button>
-              <button
-                type="button"
-                onClick={() => handleAnchorClick('developers')}
-                className="text-left py-2.5 px-3 rounded-lg hover:bg-[#F1F3F4] transition-colors cursor-pointer"
-              >
-                Developers
+                Formats
               </button>
               <Link
                 to="/docs"
