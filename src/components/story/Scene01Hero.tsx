@@ -69,13 +69,6 @@ export function Scene01Hero() {
 
   const current = HERO_EXAMPLES.find((item) => item.id === selectedId) ?? HERO_EXAMPLES[0];
 
-  const scrollToDemo = () => {
-    const el = document.getElementById('demo');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <section
       id="top"
@@ -101,20 +94,19 @@ export function Scene01Hero() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <button
-                type="button"
-                onClick={scrollToDemo}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-medium text-white bg-[#1A73E8] hover:bg-[#1765CC] hover:shadow-[0_1px_2px_rgba(60,64,67,0.3),0_1px_3px_1px_rgba(60,64,67,0.15)] rounded-full transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus-visible:ring-offset-2"
+              <Link
+                to="/signup"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-medium text-white bg-[#1A73E8] hover:bg-[#1765CC] hover:shadow-[0_1px_2px_rgba(60,64,67,0.3),0_1px_3px_1px_rgba(60,64,67,0.15)] rounded-full transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus-visible:ring-offset-2"
               >
-                Explore the platform
+                Sign up
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
 
               <Link
-                to="/docs"
+                to="/signin"
                 className="inline-flex items-center justify-center px-6 py-3 text-[14px] font-medium text-[#1A73E8] bg-white border border-[#DADCE0] hover:bg-[#F8F9FA] hover:border-[#D2E3FC] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
               >
-                Read the documentation
+                Sign in
               </Link>
             </div>
           </motion.div>

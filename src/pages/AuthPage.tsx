@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { useFileBridge } from '../context/FileBridgeContext';
-import { Button } from '../components/ui/Button';
+import { DocPoolMark } from '../components/story/StoryNav';
 
 interface AuthPageProps {
   mode: 'signin' | 'register';
@@ -26,80 +26,76 @@ export function AuthPage({ mode }: AuthPageProps) {
     signIn(email.trim(), name.trim() || undefined);
     toast.success(
       mode === 'signin'
-        ? 'Signed in to Acme Production'
-        : 'Workspace account provisioned'
+        ? 'Signed in to DocPool'
+        : 'Workspace created'
     );
     navigate('/dashboard');
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-[#0B172A]">
-      {/* Left Enterprise Brand Column */}
-      <div className="hidden w-[44%] flex-col justify-between bg-[#0B172A] p-12 text-white lg:flex">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white/10">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M4 7.5C4 6.12 5.12 5 6.5 5H17.5C18.88 5 20 6.12 20 7.5V9.5H4V7.5Z"
-                fill="#1E90FF"
-              />
-              <path
-                d="M4 12.5H20V16.5C20 17.88 18.88 19 17.5 19H6.5C5.12 19 4 17.88 4 16.5V12.5Z"
-                stroke="white"
-                strokeWidth="1.8"
-              />
-            </svg>
-          </span>
-          <span className="text-base font-semibold tracking-tight">DocPool</span>
-        </div>
+    <div className="flex min-h-screen bg-[#F8F9FA] text-[#202124]">
+      {/* Left Brand Column */}
+      <div className="hidden w-[44%] flex-col justify-between bg-white border-r border-[#E8EAED] p-12 lg:flex">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2.5 text-[20px] font-medium tracking-[-0.02em] text-[#202124] whitespace-nowrap shrink-0 w-fit"
+        >
+          <DocPoolMark size={22} />
+          <span>DocPool</span>
+        </Link>
 
-        <div className="max-w-md space-y-4">
-          <p className="font-mono text-xs text-[#1E90FF]">
-            Universal File Infrastructure
-          </p>
-          <h1 className="text-3xl font-semibold leading-tight tracking-tight">
+        <div className="max-w-md space-y-5">
+          <h1 className="text-[36px] font-medium leading-[1.12] tracking-[-0.03em] text-[#202124] [text-wrap:balance]">
             Upload once. Access in any format
           </h1>
-          <p className="text-sm leading-relaxed text-slate-300">
-            Store canonical PDF, Office, Markdown, dataset, and video files under
-            permanent asset IDs—with on-demand format conversion and HMAC-signed
-            REST delivery.
+          <p className="text-[15px] leading-[1.65] text-[#5F6368]">
+            Store contracts, invoices, spreadsheets, and business reports under permanent asset
+            IDs — with on-demand PDF, HTML, CSV, text, and JSON delivery via REST APIs and signed
+            URLs.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-400">
-          <ShieldCheck className="h-4 w-4 text-[#1E90FF]" />
-          <span>SOC 2 Type II · AES-256-GCM · Multi-region edge delivery</span>
+        <div className="flex items-center gap-2 text-[13px] text-[#5F6368]">
+          <ShieldCheck className="h-4 w-4 text-[#1A73E8] shrink-0" />
+          <span>SOC 2 Type II · AES-256 encryption · Scoped signed URLs</span>
         </div>
       </div>
 
       {/* Right Auth Form Column */}
       <div className="flex flex-1 flex-col items-center justify-center px-6 py-12">
         <div className="w-full max-w-sm">
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold tracking-tight text-[#0B172A]">
+          <Link
+            to="/"
+            className="mb-8 inline-flex items-center gap-2.5 text-[18px] font-medium tracking-[-0.02em] text-[#202124] lg:hidden"
+          >
+            <DocPoolMark size={20} />
+            <span>DocPool</span>
+          </Link>
+
+          <div className="mb-7">
+            <h2 className="text-[24px] font-medium tracking-[-0.02em] text-[#202124]">
               {mode === 'signin'
                 ? 'Sign in to DocPool'
-                : 'Create your workspace'}
+                : 'Sign up for DocPool'}
             </h2>
-            <p className="mt-1.5 text-sm text-slate-500">
+            <p className="mt-1.5 text-[14px] text-[#5F6368]">
               {mode === 'signin'
-                ? 'Access your assets, conversion pipelines, and API keys.'
-                : 'Provision a developer workspace in seconds.'}
+                ? 'Access your documents, conversions, and API keys.'
+                : 'Create a workspace for your engineering or document team.'}
             </p>
           </div>
 
           <form
             onSubmit={handleSubmit}
-            className="space-y-4 rounded-lg border border-slate-200 bg-white p-6"
+            className="space-y-4 rounded-[24px] border border-[#DADCE0] bg-white p-7"
           >
             {mode === 'register' && (
               <div>
                 <label
                   htmlFor="auth-name"
-                  className="block text-xs font-medium text-slate-700"
+                  className="block text-[13px] font-medium text-[#3C4043]"
                 >
-                  Full Name
+                  Full name
                 </label>
                 <input
                   id="auth-name"
@@ -108,7 +104,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Elena Vance"
-                  className="mt-1 h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-[#0B172A] focus:border-[#1E90FF] focus:outline-none focus:ring-2 focus:ring-[#1E90FF]/15"
+                  className="mt-1.5 h-10 w-full rounded-xl border border-[#DADCE0] bg-white px-3.5 text-[14px] text-[#202124] focus:border-[#1A73E8] focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/15"
                 />
               </div>
             )}
@@ -116,9 +112,9 @@ export function AuthPage({ mode }: AuthPageProps) {
             <div>
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-medium text-slate-700"
+                className="block text-[13px] font-medium text-[#3C4043]"
               >
-                Work Email
+                Work email
               </label>
               <input
                 id="auth-email"
@@ -127,14 +123,14 @@ export function AuthPage({ mode }: AuthPageProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="mt-1 h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-[#0B172A] focus:border-[#1E90FF] focus:outline-none focus:ring-2 focus:ring-[#1E90FF]/15"
+                className="mt-1.5 h-10 w-full rounded-xl border border-[#DADCE0] bg-white px-3.5 text-[14px] text-[#202124] focus:border-[#1A73E8] focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/15"
               />
             </div>
 
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium text-slate-700"
+                className="block text-[13px] font-medium text-[#3C4043]"
               >
                 Password
               </label>
@@ -144,35 +140,36 @@ export function AuthPage({ mode }: AuthPageProps) {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-[#0B172A] focus:border-[#1E90FF] focus:outline-none focus:ring-2 focus:ring-[#1E90FF]/15"
+                className="mt-1.5 h-10 w-full rounded-xl border border-[#DADCE0] bg-white px-3.5 text-[14px] text-[#202124] focus:border-[#1A73E8] focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/15"
               />
             </div>
 
-            <Button type="submit" variant="primary" className="w-full" size="lg">
-              <span>
-                {mode === 'signin' ? 'Sign In to Console' : 'Create Workspace'}
-              </span>
+            <button
+              type="submit"
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1A73E8] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#1765CC] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus-visible:ring-offset-2"
+            >
+              <span>{mode === 'signin' ? 'Sign in' : 'Sign up'}</span>
               <ArrowRight className="h-4 w-4" />
-            </Button>
+            </button>
           </form>
 
-          <p className="mt-5 text-center text-xs text-slate-500">
+          <p className="mt-5 text-center text-[13px] text-[#5F6368]">
             {mode === 'signin' ? (
               <>
                 New to DocPool?{' '}
                 <Link
-                  to="/register"
-                  className="font-medium text-[#1E90FF] hover:text-[#1076DB]"
+                  to="/signup"
+                  className="font-medium text-[#1A73E8] hover:text-[#1765CC]"
                 >
-                  Create an account
+                  Sign up
                 </Link>
               </>
             ) : (
               <>
-                Already have a workspace?{' '}
+                Already have an account?{' '}
                 <Link
                   to="/signin"
-                  className="font-medium text-[#1E90FF] hover:text-[#1076DB]"
+                  className="font-medium text-[#1A73E8] hover:text-[#1765CC]"
                 >
                   Sign in
                 </Link>

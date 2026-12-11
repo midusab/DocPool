@@ -36,18 +36,18 @@ export function Scene09Closing() {
 
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
               <Link
-                to="/dashboard"
+                to="/signup"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-medium text-white bg-[#1A73E8] hover:bg-[#1765CC] hover:shadow-[0_1px_2px_rgba(60,64,67,0.3),0_1px_3px_1px_rgba(60,64,67,0.15)] rounded-full transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus-visible:ring-offset-2"
               >
-                Get started
+                Sign up
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
               <Link
-                to="/developers"
+                to="/signin"
                 className="inline-flex items-center justify-center px-6 py-3 text-[14px] font-medium text-[#1A73E8] bg-white border border-[#DADCE0] hover:bg-[#F8F9FA] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
               >
-                Explore the API
+                Sign in
               </Link>
             </div>
           </motion.div>
@@ -108,6 +108,9 @@ export function Scene09Closing() {
             </Link>
             <Link to="/signin" className="hover:text-[#202124] transition-colors">
               Sign in
+            </Link>
+            <Link to="/signup" className="hover:text-[#202124] transition-colors">
+              Sign up
             </Link>
           </nav>
 

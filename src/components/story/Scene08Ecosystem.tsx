@@ -98,8 +98,8 @@ const PRICING_TIERS = [
     cadence: 'per month',
     summary: 'Build and test document ingestion, conversion, and API delivery.',
     details: '10 GB document vault · 2,500 conversions/mo · REST API, SDKs & signed URLs',
-    cta: 'Start free',
-    to: '/dashboard',
+    cta: 'Sign up',
+    to: '/signup',
     featured: false,
   },
   {
@@ -108,8 +108,8 @@ const PRICING_TIERS = [
     cadence: 'per month',
     summary: 'Production document infrastructure for B2B apps and operations teams.',
     details: '500 GB document vault · 100,000 conversions/mo · Webhooks, versioning & audit logs',
-    cta: 'Open workspace',
-    to: '/dashboard',
+    cta: 'Sign up',
+    to: '/signup',
     featured: true,
   },
   {

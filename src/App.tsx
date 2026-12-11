@@ -27,6 +27,7 @@ export default function App() {
           {/* Public DocPool Website */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/signin" element={<AuthPage mode="signin" />} />
+          <Route path="/signup" element={<AuthPage mode="register" />} />
           <Route path="/register" element={<AuthPage mode="register" />} />
 
           {/* DocPool Infrastructure Console */}
